@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confess untuk Rovita 💖</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    margin:0; padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffe4e6;
+    display: flex; justify-content:center; align-items:center; height:100vh;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .card {
+    background: #fff0f5;
+    padding: 40px 50px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+    z-index:2;
+    max-width: 400px;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  h1 {
+    color:#ff69b4;
+    margin-bottom:10px;
+    font-size:2em;
+  }
+
+  p {
+    margin:10px 0;
+    font-size:1.1em;
+    line-height:1.4em;
+  }
+
+  .small {
+    font-size:0.9em;
+    color:#b03060;
+  }
+
+  .poem {
+    margin-top:15px;
+    font-style: italic;
+    color:#d147a3;
+    opacity:0;
+    transition: opacity 2s ease;
+  }
+
+  button {
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:1em;
+    transition: transform 0.3s ease;
+  }
+
+  #yesBtn {
+    background:#ff69b4;
+    color:white;
+    margin-right:10px;
+  }
+
+  #noBtn {
+    background:#ffc0cb;
+    color:white;
+  }
+
+  canvas {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  @keyframes fadeIn {
+    from {opacity:0; transform: translateY(-20px);}
+    to {opacity:1; transform: translateY(0);}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Untuk Rovita 💕</h1>
+  <p id="dateText"></p>
+
+  <p class="poem" id="poem">
+    “Di setiap senyummu, aku menemukan rumah. <br>
+    Di setiap tatapanmu, aku menemukan damai. <br>
+    Maukah kau berjalan bersamaku, <br>
+    menulis kisah kita dari hari ini hingga selamanya?” 
+  </p>
+
+  <div>
+    <button id="yesBtn">Iya, aku mau 💖</button>
+    <button id="noBtn">Gamau wlee 😅</button>
+  </div>
+
+  <div class="small">Musik bebas copyright tersedia di tombol play</div>
+  <button id="playBtn">▶️ Putar Musik</button>
+</div>
+
+<!-- Musik bebas copyright -->
+<audio id="bgMusic" loop>
+  <source src="romantic-instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  // Tanggal jadian
+  const today = new Date();
+  document.getElementById("dateText").innerText =
+    "Tanggal jadian kita: " +
+    today.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+
+  // Munculin puisi dengan animasi
+  const poemEl = document.getElementById("poem");
+  setTimeout(()=>{ poemEl.style.opacity=1; },1000);
+
+  // Confetti
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  function resizeCanvas(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  const pieces = Array.from({length:150},()=>({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*6+3,
+    d: Math.random()*4+2
+  }));
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#ff69b4";
+    pieces.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+      p.y+=p.d;
+      if(p.y>canvas.height)p.y=-10;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Musik
+  const music=document.getElementById("bgMusic");
+  const playBtn=document.getElementById("playBtn");
+  playBtn.addEventListener("click",()=>{ music.volume=0.8; music.play(); });
+
+  // Tombol Yes
+  const yesBtn=document.getElementById("yesBtn");
+  yesBtn.addEventListener("click",()=>{
+    alert("Yeay! Selamat jadian 💖");
+    // Bisa tambahkan redirect atau apa saja
+  });
+
+  // Tombol No
+  const noBtn=document.getElementById("noBtn");
+  noBtn.addEventListener("click",()=>{
+    noBtn.style.transform="scale(0.5)";
+    setTimeout(()=>{ noBtn.style.display="none"; },300);
+  });
+
+</script>
+</body>
+</html>
